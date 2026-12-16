@@ -1,0 +1,5 @@
+﻿record_id,paper_id,temperature_raw,temperature_unit,time_raw,time_unit,ratio_raw,catalyst_raw,catalyst_status,yield_raw,yield_basis,reaction_solvent,separation_solvent,note
+B01,SIM-C1,662,℉,30,min,75:25,0,真实0,35,干进料基,水,二氯甲烷,混料
+B02,SIM-C1,593.15,K,1800,s,75:25,NR,未报告,36,干进料基,水,二氯甲烷,混料
+B03,SIM-C2,340,℃,45,min,0.5:0.5,NA,不适用,37,湿进料基；原料水分缺失,水,乙酸乙酯,混料
+B04,SIM-C3,330,℃,30,min,50:50,NR,未报告,42,干进料基,乙醇,丙酮,混料非水反应

@@ -1,0 +1,7 @@
+﻿record_id,paper_id,temperature_raw,temperature_unit,time_raw,time_unit,ratio_raw,catalyst_raw,catalyst_status,yield_raw,yield_basis,reaction_solvent,separation_solvent,note
+C01,SIM-C1,320,℃,30,min,75:25,0,真实0,35,干进料基,水,二氯甲烷,混料
+C02,SIM-C1,593.15,K,0.5,h,75:25,NR,未报告,36,干进料基,水,二氯甲烷,混料
+C03,SIM-C2,340,℃,45,min,0.5:0.5,NA,不适用,37,干燥无灰基,水,乙酸乙酯,混料
+C04,SIM-C2,340,℃,45,min,70:40,2,已测,38,干进料基,水,乙酸乙酯,混料
+C05,SIM-C3,330,℃,30,min,50:50,NR,未报告,-3,干进料基,水,丙酮,混料
+C01-copy,SIM-C1,320,℃,30,min,75:25,0,真实0,35,干进料基,水,二氯甲烷,同C01实验ID的重复转录

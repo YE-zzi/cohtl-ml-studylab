@@ -1,0 +1,5 @@
+﻿candidate_id,system,biomass_fraction,temperature_C,time_min,solids_wt_pct,reaction_solvent,separation_solvent,task
+B-域内,稻秆/PP,0.5,330,45,15,水,二氯甲烷,比较与训练相近的条件，仍不等于真实最优
+B-新体系,微藻/PS,0.5,330,45,15,水,二氯甲烷,温度范围内仍无此原料组合支持
+B-外推,木屑/PS,0.85,375,80,23,水,二氯甲烷,各项在设备许可内，但超出训练范围/联合支持稀疏
+B-非水,微藻/PE,0.5,330,45,15,乙醇,二氯甲烷,非水反应介质不纳入目标

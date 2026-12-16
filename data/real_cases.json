@@ -1,0 +1,62 @@
+[
+  {
+    "id": "R01", "title": "P03：共同进料与水反应介质", "kind": "真实原文证据·A带做",
+    "source_url": "https://repository.lboro.ac.uk/articles/journal_contribution/21574524", "doi": "10.1016/j.fuproc.2022.107523",
+    "locator": "发表版PDF第3页，2.4 Design of experiments and product analysis；sources/P03/_original.pdf",
+    "evidence": "方法规定反应器装入15 g生物质和/或PP，进料:水为1:8，以氮气预加压至5 MPa；达到设定温度后保持60 min。文中的and/or意味着该论文同时可能包含混料和单原料记录，必须逐条辨认进料组成。",
+    "question": "若某条实验确为PJ与PP共同装料，它在本项目范围内应怎样分类？",
+    "options": ["共水热液化混料实验", "因为氮气加压而属于气化", "整篇论文每行都属于混料", "待确认：方法完全未报告反应介质"],
+    "answer": "共水热液化混料实验", "reason": "两种可转化原料共同进料，主要反应介质为水；氮气是惰性环境，不是第二种原料或气化证据。单原料记录仍须另列对照。",
+    "license": "PDF首页标明CC BY-NC-ND 4.0；完整原件仅保留为本地个人研究阅读副本。", "verified_at": "2026-11-16 15:58:31 +08:00"
+  },
+  {
+    "id": "R02", "title": "P03：己烷出现在哪一步？", "kind": "真实原文证据·A带做",
+    "source_url": "https://doi.org/10.1016/j.fuproc.2022.107523", "doi": "10.1016/j.fuproc.2022.107523",
+    "locator": "发表版PDF第3页2.4跨栏段落；sources/P03/_original.pdf",
+    "evidence": "反应结束、冰水淬冷和收集气体后，作者以己烷萃取反应混合物，分出有机相，再以真空分离去掉多余己烷。它与装料时加入的水处在不同工艺步骤。",
+    "question": "这条实验的溶剂字段应怎样记录？",
+    "options": ["反应介质=水；萃取/分离溶剂=己烷", "反应介质=己烷；分离溶剂=水", "有己烷便排除为非水反应", "把两者合为一个溶剂编号即可"],
+    "answer": "反应介质=水；萃取/分离溶剂=己烷", "reason": "分类依据反应阶段；油产率又依赖回收操作。两个字段必须分开，并保留测定协议。本文的精确油产率公式指向ESI，本次未取得该ESI，所以不从该PDF自行补写干基公式或抽出训练目标。",
+    "license": "CC BY-NC-ND 4.0；保留原文、来源与归属。", "verified_at": "2026-11-16 15:58:31 +08:00"
+  },
+  {
+    "id": "R03", "title": "P08：Table 3标题不能代替行标签", "kind": "真实原文证据·A带做",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12771425/#tbl3", "doi": "10.1021/acsomega.5c09245",
+    "locator": "Table 3前三行DMW、SUP、DMW+SUP(1:1)，与Non catalytic HTL/Bio crude行；sources/P08/_original.html#tbl3",
+    "evidence": "Table 3前三条为DMW、SUP和1:1混合原料。例如混合原料C=63.8、HHV=31.5；后续非催化HTL的Bio crude行C=68.5、HHV=33.0。先看行标签与过程，再看数值，不能因整表标题提到Bio Crude便把每行都当油产物。",
+    "question": "DMW+SUP(1:1)这一行的C=63.8应该放到哪一类？",
+    "options": ["混合进料元素分析，不能当作油产物C", "生物原油C，可以作为预测前输入", "干基油产率63.8%", "单原料HTL产物对照"],
+    "answer": "混合进料元素分析，不能当作油产物C", "reason": "测量对象由行标签决定；原料分析可以在进料前取得，油产物元素组成要反应后才能测得。此例只是训练辨别对象，本次没有更改研究源表。",
+    "license": "本地完整HTML版权区标明CC-BY-NC-ND 4.0；数值为表内事实的教学摘录，不重发布修改后的论文。", "verified_at": "2026-11-16 15:58:31 +08:00"
+  },
+  {
+    "id": "R04", "title": "P08：先明确产率的分子、分母与回收方法", "kind": "真实原文证据·B独立",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12771425/", "doi": "10.1021/acsomega.5c09245",
+    "locator": "2.3 HTL Experimental Procedure；2.5 Product Characterization and Analysis，Eq.(1)；sources/P08/_original.html",
+    "evidence": "2.3每次100 g DMW+SUP混料配1000 mL蒸馏水。2.5用DCM萃取液相、旋转蒸发去溶剂得到黏稠生物原油；随后明确所有产物产率按干基计算：产物质量/进料质量×100。这里的油是该回收协议界定的油，不自动等于另一溶剂回收的全部有机物。",
+    "question": "与本文油产率定义相符的是哪一项？",
+    "options": ["去萃取溶剂后回收油质量/干进料质量×100，wt%", "回收油中碳质量/进料碳质量×100", "油热值/原料热值×100", "回收油质量/含水浆料质量×100"],
+    "answer": "去萃取溶剂后回收油质量/干进料质量×100，wt%", "reason": "后三种分别混入碳回收、能量口径或湿基分母。干进料基质量产率不能直接与干燥无灰基、碳产率或能量回收率拼接。",
+    "license": "CC-BY-NC-ND 4.0；本地个人教学阅读。", "verified_at": "2026-11-16 15:58:31 +08:00"
+  },
+  {
+    "id": "R05", "title": "P04：反应温度高并不代表共水热液化", "kind": "真实原文证据·B迁移",
+    "source_url": "https://www.osti.gov/servlets/purl/1843679", "doi": "10.1021/acssuschemeng.1c04289",
+    "locator": "作者稿PDF第6–7页，2.2 Design of Experiments，Eq.(1)；sources/P04/_original.pdf",
+    "evidence": "作者把稻草与LLDPE按多个质量比混合；每次3 g样品配30 mL高纯甲醇，300℃保持60 min。该文油质量产率也用产品质量除以预干燥原料质量，但主反应介质是甲醇。",
+    "question": "本研究训练表应怎样处理这类混料记录？",
+    "options": ["排除目标建模表，保留为非水共液化对照案例", "只要有两种原料就纳入共水热液化", "把甲醇改名为水再统一单位", "因为油产率公式相近就直接合并"],
+    "answer": "排除目标建模表，保留为非水共液化对照案例", "reason": "产率计量类似不足以弥补工艺差异。该记录不是以水为主要介质，排除理由应记录为非水共液化，不能删除原始资料或改写介质。",
+    "license": "OSTI公开作者稿；本次未确认可再分发许可证，仅本地个人阅读、不公开分发。", "verified_at": "2026-11-16 15:58:31 +08:00"
+  },
+  {
+    "id": "R06", "title": "P08：三次重复与独立来源不是同一层次", "kind": "真实原文证据·B迁移",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12771425/", "doi": "10.1021/acsomega.5c09245",
+    "locator": "2.3 HTL Experimental Procedure，triplicate、OVAT与sequential modules描述；sources/P08/_original.html",
+    "evidence": "方法写明各实验条件做三次重复，结果报告均值与标准差；参数按一次改变一个变量的方式考查，各模块顺序进行，前一阶段结果用于下一阶段设计。论文来源、条件序列和重复层次应分别记录。",
+    "question": "若文献只给一个条件的三次重复均值，应在建模表中怎样表达？",
+    "options": ["一条条件均值记录并保存n=3及SD，不复制成三个独立论文样本", "把均值复制三行以扩充样本量", "把三次重复随机分到训练和测试以验证新论文", "均值和SD可以当作反应前可控输入"],
+    "answer": "一条条件均值记录并保存n=3及SD，不复制成三个独立论文样本", "reason": "重复测量改善该条件估计，不创造新的论文来源。按论文留出考查跨来源；按实验序列或批次留出考查另一层次的迁移。组数应从真实ID计算，不能凭三次重复强行五折。",
+    "license": "CC-BY-NC-ND 4.0；本地个人教学阅读。", "verified_at": "2026-11-16 15:58:31 +08:00"
+  }
+]
