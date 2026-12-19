@@ -1,0 +1,39 @@
+.temperatureLesson {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+}
+.temperatureLesson .plot { margin-top: 6px; fill: #596e82; }
+.temperatureLesson .tempGrid { stroke: #dbe5ea; stroke-dasharray: 4 4; }
+.temperatureLesson .tempGuide { stroke: #e7edf1; }
+.temperatureLesson .tempFitLine {
+  stroke: #e78937;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.temperatureLesson circle {
+  fill: #119889;
+  fill-opacity: .75;
+  stroke: white;
+  stroke-width: .65;
+}
+.temperatureLesson figcaption {
+  color: #445f70;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 7px 0 0;
+  text-wrap: pretty;
+}
+.kitLayout .temperatureLesson figcaption { margin-top: 4px; font-size: 12px; }
+@container (max-width: 435px) {
+  .temperatureLesson .plot text { font-size: 15px; }
+}
+@container (max-width: 360px) {
+  .temperatureLesson .plot text { font-size: 17px; }
+  .temperatureLesson figcaption { font-size: 12px; }
+}
+@container (max-width: 300px) {
+  .temperatureLesson .plot text { font-size: 20px; }
+}

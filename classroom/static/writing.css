@@ -1,0 +1,94 @@
+#writing{max-width:1750px}
+#writing .wPlan li button{display:block;padding:0;text-align:left;white-space:normal;line-height:1.65;overflow-wrap:anywhere}
+#writing .wPlan li{border-radius:6px}
+#writing .wPlan li.wSelected,#writing .wPlan li:has(button:hover){background:#e3f6ef;color:#105c51}
+#writing .wPlan li.wSelected:before{background:var(--teal);color:white}
+.wRow.wSelected>span{color:#98f2df}
+.wRow.wSelected .writeBox{border-color:#69cbbd}
+#wCoach{margin:0 6px 5px 44px;color:#c6e1f3;background:#1d3349;border-radius:7px;padding:9px 12px;line-height:1.65;font-size:13px}
+#wCoach b,#wCoach code{font:inherit;color:#9cf1d9}
+#wCoach button{padding:3px 0;margin-right:14px;font-weight:600}
+#wStart,#wChecked:not(:empty){border-top:1px solid #3d566b;padding-top:7px;margin-top:5px;white-space:pre-wrap}
+#wChecked{color:#ffeab3}
+#wBank summary{color:#9ae6d5}
+#wBank summary small{margin-left:8px}
+@media(max-width:800px){#wCoach{margin-left:35px}}
+.wTop,.wNav,.wSteps,.wHelp,.wActions,.wHead,.wHead b,#wNext,.wRow,.wRow>div,.wRuns{display:flex;align-items:center;gap:10px}
+.wTop,.wNav,.wHelp,.wActions,.wHead,#wNext,.wRow>div,.wRuns{flex-wrap:wrap}
+.wTop{justify-content:space-between;gap:12px}
+.wNav{background:#e9eef3;border-radius:10px;padding:4px;color:#526379;gap:2px;font-size:13px}
+.wNav b,.wNav button{padding:6px 12px;border-radius:8px}
+.wNav b{background:#fff;box-shadow:0 2px 5px #12274112;color:var(--teal)}
+.wLink{color:var(--teal);font-weight:600;white-space:normal;text-align:left;padding:3px 0}
+.wLink:hover{text-decoration:underline}
+.wAim{margin:7px 0 20px;color:#526379;font-size:15px}
+.wSteps{margin-bottom:17px;gap:5px;flex-wrap:wrap}
+.wSteps button{flex:1 1 auto;gap:8px;background:#fff;padding:10px 7px;border-radius:8px;border:1px solid var(--line);color:#3c576b;font-size:14px;font-weight:600}
+.wSteps button span{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#eef4f6;color:#405871;font-size:12px}
+.wSteps button[aria-current],.wSteps button:enabled:hover{border-color:#51b2a4;background:#e1f5ef;color:#086c5f}
+.wSteps button[aria-current] span{background:var(--teal);color:white}
+.wSteps button:disabled{opacity:1;color:#758396;background:#f8fafc}
+.wGrid{display:grid;grid-template-columns:minmax(300px,0.77fr) minmax(0,1.45fr);gap:20px;align-items:start}
+.wGuide,.wPad,.wCompare{border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 10px #22375204;background:white;overflow:hidden;overflow-wrap:anywhere}
+.wGuide{padding:clamp(17px,1.45vw,26px);font-size:15px}
+.wEyebrow{font-weight:650;font-size:13px;color:var(--teal);margin-bottom:6px}
+.wGuide h2{font-size:22px;margin:7px 0 10px}
+.wGoal{background:#eaf7f4;color:#14554d;border-radius:8px;padding:13px 15px;margin-top:16px;font-weight:600;line-height:1.8}
+.wBack{display:grid;justify-items:start;margin-top:20px;padding-top:14px;border-top:1px solid #e5ebef;font-size:13px;color:#667589}
+.wPlan{padding:0;margin:12px 0 2px;list-style:none;counter-reset:plan}
+.wPlan li{counter-increment:plan;position:relative;padding:5px 0 5px 32px;font-size:14px;color:#354359}
+.wPlan li:before{content:counter(plan);position:absolute;left:0;top:6px;min-width:22px;text-align:center;background:#e8f4f0;border-radius:6px;font-size:13px;color:var(--teal);font-weight:600}
+.wHelp{margin-top:14px;gap:14px;font-size:14px}
+#wHint{margin-top:10px;color:#795317;background:#fef6df;padding:10px;border-radius:8px;font-size:14px}
+.wPad{background:#152237;color:#e2edf7;border:none}
+.wHead,.wActions{background:#1d3048;padding:13px 20px}
+.wHead{gap:15px}.wHead b{margin-right:auto}
+.wHead svg{color:#70d8c7}
+.wPad small{color:#b5c5d8;font-size:12px}
+.wLight{font-size:13px;color:#a6eee0}
+.wLight:hover{text-decoration:underline;color:#fff}
+.wEditor{padding:18px 10px;min-height:190px;overflow-wrap:anywhere}
+.writeRead,.wRow{border-radius:6px;padding:5px;width:100%;text-align:left;justify-content:flex-start;gap:12px}
+.writeRead{white-space:pre-wrap;align-items:flex-start}
+.writeRead:hover,.writeRead.isRow{background:#214357}
+.writeRead.isRow{box-shadow:inset 3px 0 #5bdebe}
+.writeRead span,.wRow>span{min-width:27px;flex-shrink:0;text-align:right;color:#93a9c3;font:14px/25px var(--code)}
+.wRow>div{flex:1;min-width:0;gap:4px}
+.wEditor code,.writeBox{font:15px/1.65 var(--code);color:#e8f0ff;overflow-wrap:anywhere;white-space:pre-wrap;max-width:100%;font-variant-ligatures:none}
+.writeBox{width:100%;padding:5px 9px;color:#fff;background:#22394e;border:1px solid #527993;outline:none;border-radius:5px;min-width:0;resize:none;overflow:hidden}
+.writeBox:focus{background:#183748;border-color:#72e1c7;box-shadow:0 0 0 2px #72e1c72a}
+.writeBox::placeholder{color:#9eb4c7;font:13px/1.8 "Microsoft YaHei",sans-serif}
+.writeBox.isPiece{width:15ch;flex:1 1 12ch;min-width:10ch}
+.writeBox.isPiece.wLong{flex:1 1 100%;width:100%}
+.finalGoal{border:1px solid #b8ded5;border-radius:10px;padding:10px 12px;background:#ecf8f5;margin:10px 0;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.finalGoal label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-weight:600;color:var(--teal)}
+.finalGoal select{max-width:100%;padding:5px 8px;border-radius:7px;border:1px solid #a3c9c1;background:white;font-size:13px}
+.finalGoal p{font-size:13px;margin:6px 0}
+.finalGoal summary{color:#075f56;cursor:pointer;font-weight:600}
+.writeBox.isWhole{min-height:260px;padding:12px;line-height:2}
+#wNote{border-top:1px solid #35455a;margin:18px 10px 0;padding:16px 0 4px;line-height:1.85;color:#d6e2ef}
+#wNote b,#wNote code{color:#89e7d4}
+#wBank{border-top:1px solid #31435a;padding:10px 20px;color:#9ae6d5}
+#wBank summary{cursor:pointer}#wBank button{background:#2d475f;color:#fff;margin:6px 4px 0 0;border-radius:6px;padding:4px 10px;font:14px/1.6 var(--code);overflow-wrap:anywhere}
+#wBank button:hover{background:#11796f}
+.wActions .primary{background:#0c897d}
+.wActions small{margin-right:auto}
+.wOutput{background:#101a2b;padding:13px 20px 18px}
+.wOutput pre{white-space:pre-wrap;color:#ebf2ff;padding:6px 0 0;font-size:15px;line-height:1.7;max-height:220px;overflow:auto}
+#writeStatus{margin:12px 0;padding:10px 14px;border:1px solid #dce5ed;background:#f9fbfd;color:#53677c;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere}
+#writeStatus.pass{background:#e4f6f0;color:#0b685d;border-color:#c6e9dd}
+#writeStatus.miss{background:#fff4df;color:#7a4b12;border-color:#f3dbaa}
+.wCompare{padding:16px;margin-bottom:14px}
+.wRuns{align-items:stretch;margin:12px 0}
+.wRuns>div{flex:1 1 220px;background:#f5f8fb;border-radius:10px;padding:13px;line-height:1.75;display:flex;flex-direction:column}
+.wRuns code{display:block;margin:7px 0 12px;white-space:pre-wrap;flex:1;font-size:13px}
+.wRuns button{margin-top:10px}
+.wExtra{padding-top:14px;border-top:1px solid var(--line);margin-top:14px}
+.wExtra label,.wExtra p{display:block;margin:7px 0}
+.wExtraCode{display:block;width:100%;font:15px/1.65 var(--code);color:#f5f9ff;background:#17263a;border:1px solid #36445e;border-radius:8px;padding:10px;margin:10px 0;resize:vertical}
+.wExtraCode::placeholder{color:#bbccdd}
+#wExtraOut:not(:empty){white-space:pre-wrap;color:#115f55;padding:10px;margin-top:10px;background:#eff8f6;border-radius:6px}
+#writing footer{margin:20px 0 0;padding:14px 0;gap:10px;flex-wrap:wrap}
+#drillStrip{flex-wrap:wrap}
+@media(max-width:1190px){.wGrid{grid-template-columns:minmax(255px,.7fr) minmax(0,1.3fr);gap:12px}.wSteps button{font-size:13px;padding:7px 6px;gap:5px}.wGuide{font-size:14px}.wGuide h2{font-size:19px}}
+@media(max-width:800px){.wGrid{display:flex;flex-direction:column}.wGuide,.wStudio{width:100%}.wSteps{display:grid;grid-template-columns:repeat(3,1fr)}.wRow,.writeRead{gap:7px}.wEditor{padding:12px 5px;min-height:100px}.wGuide{padding:14px}.wBack{margin-top:12px;padding-top:9px}.wNav button,.wNav b{padding:5px 7px}.wNav{font-size:12px}.wActions small{display:none}.wGuide h2{margin:2px 0}.wGoal{margin-top:10px}.wEditor code,.writeBox{font-size:14px}.wHead,.wActions{padding:12px}.wSteps button{font-size:12px}}

@@ -1,0 +1,33 @@
+/* 只在有可比较的真实实验时显示入口。 */
+.compareLine,.pickExample,.compareRun>div,.truthLine{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.compareLine{font-size:13px;justify-content:space-between;background:#edf8f6;color:#185a54;padding:9px 13px;margin-top:8px;border-radius:9px}
+.compareLine .link{font-size:13px;font-weight:650;padding:3px 0}
+.comparisonValues{font-size:13px;line-height:1.7;color:#38556b;overflow-wrap:anywhere}
+.inputGloss{margin:12px 0;font-size:13px;color:#38556b}
+.inputGloss summary{cursor:pointer;color:#086b63;font-weight:600}
+.inputGloss>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(172px,100%),1fr));gap:6px;margin:8px 0}
+.inputGloss button{background:#eff7f6;color:#254856;display:grid;gap:3px;border:1px solid transparent;border-radius:7px;text-align:left;justify-content:start;white-space:normal;padding:7px 9px;font-size:12px}
+.inputGloss button:hover{border-color:#0b857b}
+.inputGloss code{color:#056a60;font-weight:600;user-select:text;overflow-wrap:anywhere}
+.inputGloss small{font-size:12px}
+.compareDialog{font-size:14px;line-height:1.62;color:#233a52}
+.compareOverall{background:#e5f6f1;color:#075e55;padding:12px 15px;border-radius:8px}
+.compareDialog p{margin:10px 0;overflow-wrap:anywhere}
+.pickExample{justify-content:space-between}
+.pickExample select{max-width:100%;min-width:148px;margin:0}
+.pickExample .link{padding:3px 0}
+.truthLine{margin:10px 0;color:#4d6075}
+.truthLine b{font-size:16px;color:#161f33}
+.compareRun{border:1px solid #d8e2ea;border-radius:10px;padding:11px 14px;margin:8px 0}
+.compareRun>div{font-weight:650;font-variant-numeric:tabular-nums}
+.compareRun b{margin-right:auto;color:#084e60;overflow-wrap:anywhere}
+.compareRun span:nth-of-type(2){font-weight:500;color:#835016}
+.compareRun p{margin:4px 0;color:#425b6c;font-size:13px}
+.compareRun small{color:#11665e;font-variant-numeric:tabular-nums;font-size:12px}
+.overflowCode{font-size:12px;display:flex;align-items:center;justify-content:flex-end;background:#19283c;color:#bdcadd;padding:3px 12px;gap:9px}
+.overflowCode button{color:#95e0d9;line-height:1.5;font-size:12px;padding:1px 5px}
+.overflowCode button:hover{background:#344a59}
+.overflowCode button:disabled{color:#7f90a5}
+#page .overflowCode[hidden],#page .mission [data-act="help"][hidden]{display:none!important}
+.soloSwitch[aria-pressed="true"]{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){.compareRun b{width:100%}.compareRun{padding:8px 10px}.compareRun small{line-height:1.55}.compareLine{font-size:12px}.overflowCode{padding-inline:5px;gap:5px}}

@@ -1,4 +1,61 @@
-"""共水热液化机器学习研究实训（改进版）：三标签科研工作台、全套可视化图表与严密方法论隔离。"""
+"""知行 ML 课堂与共水热液化研究实训共用一个 Streamlit 入口。"""
+import streamlit as st
+import storage
+
+st.set_page_config(page_title="知行 ML · 编程课堂与科研实训", page_icon="🧪", layout="wide")
+
+
+def switch_mode():
+    if st.session_state.study_mode:
+        st.query_params["view"] = st.session_state.study_mode
+    else:
+        st.session_state.study_mode = "research" if st.query_params.get("view") == "research" else "classroom"
+
+
+def restart_research(work):
+    # 只重置科研实训的控件，避免恢复作业时清掉刚导入的内容和课堂会话。
+    for key in list(st.session_state):
+        if key != "study_mode" and not key.startswith("zhixing_"):
+            del st.session_state[key]
+    st.session_state.work = work
+    st.rerun()
+
+
+if "study_mode" not in st.session_state:
+    st.session_state.study_mode = "research" if st.query_params.get("view") == "research" else "classroom"
+mode = st.segmented_control(
+    "选择学习方式", ["classroom", "research"],
+    format_func={"classroom": "编程课堂 · 21 课", "research": "科研实训 · 10 阶段"}.get,
+    key="study_mode", on_change=switch_mode, label_visibility="collapsed",
+)
+if not mode:
+    mode = "research" if st.query_params.get("view") == "research" else "classroom"
+
+if mode == "classroom":
+    from classroom.cloud import show
+
+    st.markdown("""
+    <style>
+    [data-testid="stHeader"] {width:auto;left:auto;right:0;background:transparent}
+    .stAppDeployButton {display:none}
+    [data-testid="stMainBlockContainer"]{max-width:none;padding:14px 0 0}
+    [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] {gap: 6px}
+    [data-testid="stElementContainer"]:has(iframe[title*="zhixing"]) {line-height:0}
+    [data-testid="stButtonGroup"] button[aria-checked="true"] {
+        color:#07675c;background:#e3f5f0;border-color:#7dc3b5
+    }
+    @media(max-width:520px){
+        [data-testid="stMainBlockContainer"] {padding-top:60px}
+        [data-testid="stMainBlockContainer"] iframe[title*="zhixing"] {height:calc(100dvh - 122px) !important}
+    }
+    [data-testid="stMainBlockContainer"] > div > div {gap: .35rem}
+    [data-testid="stButtonGroup"] {padding:0 1rem}
+    iframe[title*="zhixing"] {width:100%;height:calc(100dvh - 66px) !important;min-height:420px}
+    </style>
+    """, unsafe_allow_html=True)
+    show()
+    st.stop()
+
 from pathlib import Path
 import inspect
 import json
@@ -6,8 +63,6 @@ import re
 import numpy as np
 import pandas as pd
 import altair as alt
-import streamlit as st
-import storage
 import practice as p
 import engine as e
 import codegen
@@ -21,11 +76,10 @@ STAGES = _curriculum.STAGES
 MODEL_GUIDES = _curriculum.MODEL_GUIDES
 
 ROOT = Path(__file__).resolve().parent
-st.set_page_config(page_title='共水热液化研究实训 · 改进版', page_icon='🧪', layout='wide')
 
 st.markdown("""
 <style>
-.block-container { padding-top: 1.2rem; padding-bottom: 2.5rem; max-width: 1560px; }
+.block-container { padding-top: 3.8rem; padding-bottom: 2.5rem; max-width: 1560px; }
 .stAppDeployButton { display: none !important; }
 [data-testid="stMetricValue"] { font-size: 1.42rem !important; white-space: normal !important; overflow-wrap: anywhere; line-height: 1.25 !important; }
 [data-testid="stMetricLabel"] p { white-space: normal !important; overflow-wrap: anywhere; }
@@ -2038,7 +2092,7 @@ def stage8_lab():
                 record_result('s8_candidates', candidates)
                 st.rerun()
         with cb_clr:
-            if st.button('保存快照并清空重建候选表'):
+            if st.button('清空并重建候选表' if storage.IS_CLOUD else '保存快照并清空重建候选表'):
                 storage.save(W, snapshot=True)
                 for k in ['s8_candidates', 's8_predictions']:
                     W['results'].pop(k, None)
@@ -2485,11 +2539,11 @@ def render_submit_tab(stage):
 
     c_sub, c_next = st.columns([1.2, 1])
     with c_sub:
-        if st.button('提交本阶段并保存快照', key='finish_' + prefix, disabled=not ready, type='primary'):
+        if st.button('提交本阶段' if storage.IS_CLOUD else '提交本阶段并保存快照', key='finish_' + prefix, disabled=not ready, type='primary'):
             if sid not in W['completed']:
                 W['completed'].append(sid)
             path = storage.save(W, snapshot=True)
-            st.session_state['_flash_done'] = f'阶段{sid}已记录完成并保存快照：{path.name}'
+            st.session_state['_flash_done'] = f'阶段{sid}已完成，请在离开前导出作业。' if storage.IS_CLOUD else f'阶段{sid}已记录完成并保存快照：{path.name}'
             st.rerun()
     with c_next:
         if sid < len(STAGES) and st.button(f'前往阶段 {sid+1} →', key='go_next_' + prefix):
@@ -2514,7 +2568,7 @@ def render_byod_and_codegen():
     tb1, tb2 = st.tabs(['1. 自带数据独立建模', '2. 导出独立 Python 脚本'])
 
     with tb1:
-        st.info('支持上传你自己核验整理好的 `.csv` 或 `.xlsx` 数据表（本工具绝不自动读取或修改你磁盘上的任何外部未核验表）。也可以先点右侧按钮加载模拟示例表练手。')
+        st.info(('文件会发送至云端处理，请先脱敏并确认有权上传。' if storage.IS_CLOUD else '') + '支持上传你自己核验整理好的 `.csv` 或 `.xlsx` 数据表（本工具绝不自动读取或修改你磁盘上的任何外部未核验表）。也可以先点右侧按钮加载模拟示例表练手。')
         u1, u2 = st.columns([2, 1])
         with u1:
             up = st.file_uploader('上传你的 CSV 或 Excel (.xlsx) 数据表', type=['csv', 'xlsx'], key='byod_upload')
@@ -2751,12 +2805,15 @@ with st.sidebar:
 
     page = st.radio('学习与实战导航（不锁关）', pages, key='navigation', format_func=fmt_page)
     st.divider()
-    if st.button('保存作业快照', key='save_all', width='stretch'):
+    if not storage.IS_CLOUD and st.button('保存作业快照', key='save_all', width='stretch'):
         path = storage.save(W, snapshot=True)
         st.success('已保存：' + path.name)
     st.download_button('导出全部作业 JSON', json.dumps(W, ensure_ascii=False, indent=2).encode('utf-8'),
                        '共水热液化实训作业.json', 'application/json', width='stretch')
-    st.caption(f'自动保存目录：`{storage.STATE_DIR.name}`。离开前建议点一次“保存作业快照”。')
+    if storage.IS_CLOUD:
+        st.caption('仅在本次会话中保留作业。刷新或离开前请导出 JSON，下次从下方恢复。')
+    else:
+        st.caption(f'自动保存目录：`{storage.STATE_DIR.name}`。离开前建议点一次“保存作业快照”。')
 
     with st.expander('恢复旧作业 JSON（兼容原版）'):
         upload = st.file_uploader('选择本实训或原版作业 JSON', type=['json'])
@@ -2780,18 +2837,15 @@ with st.sidebar:
                             rv['status'] = str(rv['status']) + '（跨快照恢复：当前会话此前已有B接触记录，按探索复核对待）'
                 storage.save(W, snapshot=True)
                 storage.save(restored)
-                st.session_state.clear()
-                st.rerun()
+                restart_research(restored)
             except (ValueError, UnicodeError) as ex:
                 st.error(str(ex))
 
-    with st.expander('重做一轮（保留旧快照）'):
-        st.write('自动保存旧作业快照并开启空白尝试；已看最终测试和 B 数据接触记录会诚实保留。')
-        if st.button('保存旧版并重做', key='reset_all'):
-            storage.reset(W)
-            st.session_state.clear()
-            st.rerun()
-    st.caption('无需账号 · 仅本机回环运行')
+    with st.expander('重做一轮（请先导出作业）' if storage.IS_CLOUD else '重做一轮（保留旧快照）'):
+        st.write('请先导出 JSON。重做会保留最终测试和 B 数据接触记录。' if storage.IS_CLOUD else '自动保存旧作业快照并开启空白尝试；已看最终测试和 B 数据接触记录会诚实保留。')
+        if st.button('开启新一轮' if storage.IS_CLOUD else '保存旧版并重做', key='reset_all'):
+            restart_research(storage.reset(W))
+    st.caption('云端计算 · 请勿上传敏感或未经授权的数据' if storage.IS_CLOUD else '仅本机回环运行')
 
 # Header banner
 st.markdown("""

@@ -1,0 +1,53 @@
+/* 当前任务只占一条横带。上半行放目标，下半行放能实际定位的操作。 */
+.lessonMain .mission{margin:15px 0 0;padding:10px 16px;border-radius:12px 12px 0 0}
+#guidance{display:flex;align-items:stretch;gap:10px;scroll-margin-top:calc(var(--header) + 10px);background:#fff;border:1px solid #d4e5e4;border-top:0;border-radius:0 0 12px 12px;padding:11px 14px;margin-bottom:15px;color:#244059;font-size:14px;line-height:1.5}
+.cueLead{display:flex;flex-direction:column;justify-content:center;flex:none;align-items:flex-start;gap:3px;padding:0 5px}
+.cueLead strong,.cueItem button,.cueLead strong,.cueItem b,.cueRun{display:inline-flex;align-items:center;gap:6px}
+.cueLead strong{color:#94600b}.cueLead small{color:#516782;font-size:12px;max-width:205px}
+#guidance.isPass .cueLead strong,#guidance.isReady .cueLead strong{color:#08776b}
+#guidance.isErr .cueLead strong{color:#ac482d}
+.cueItem{flex:1;position:relative;padding:7px 110px 8px 12px;background:#fffbf1;border:1px solid #f3dbac;border-radius:9px;min-width:0;overflow-wrap:anywhere}
+.cueItem:not(:has(.cueApply)){padding-right:10px}
+.cueItem:has(.isPicked){background:#fff6de;border-color:#d49937}
+.cueItem [data-locate]{color:#51360c;font-weight:650;font-size:14px;text-align:left;line-height:1.5;max-width:100%;padding:0;align-items:baseline;flex-wrap:wrap;gap:3px 9px}
+.cueItem b{color:#925109;border-bottom:1px solid #ca9644;white-space:nowrap}
+.cueItem [data-locate]:hover span{text-decoration:underline}
+.cueItem .cueApply{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:#fff;border:1px solid #ebd2a0;color:#845214;font-size:12px;font-weight:600;padding:5px 8px;border-radius:7px}
+.cueItem .cueApply:hover{background:#ffefc8}.cueExplain{margin-top:3px;color:#615443;font-size:13px}
+.cueEg{font:13px/1.6 var(--code);color:#664614}.cueEg code{white-space:pre-wrap}
+.cueEg:before{content:"示例";font:12px system-ui;color:#80592a;margin-right:8px}
+.cueEg code{user-select:all;background:#ffefc7;padding:0 4px;border-radius:4px}
+.cueUndo{font-size:12px;color:var(--teal);padding:1px 0;text-decoration:underline}
+.cueRun{align-self:center;margin-left:auto;border-radius:7px;padding:8px 13px;font-weight:600;color:#067267;background:#e0f5ee;flex:none}
+#guidance:not(.hasSteps) .cueLead:has(+.cueRun){display:flex;flex-flow:row wrap;gap:4px 12px;align-items:center;justify-content:flex-start;flex:1}
+#guidance:not(.hasSteps) .cueLead:has(+.cueRun) small{max-width:none;font-size:14px}
+#paint mark{background:#75531c;color:#fff1bd;box-shadow:0 0 0 2px #a37b34;border-radius:3px}
+#paint mark span{color:inherit}
+#paint mark.chosenSpot{background:#ffd77b;color:#2a1d0c;box-shadow:0 0 0 2px #ffde96}
+#paint mark.insertSpot{box-shadow:none;background:transparent;position:relative}
+#paint mark.insertSpot:after{content:'';position:absolute;left:-1px;top:0;height:1.2em;border-left:3px solid #ffcf6e}
+.hotNum{color:#ffd27c;font-weight:700}
+.workPiece.guidedPiece:not(.currentPiece){outline:2px solid #e6ae46;outline-offset:-2px}
+.lessonMain .editor [hidden]{display:none!important}
+#guidance button:focus-visible{outline:3px solid #10857c;outline-offset:3px}
+.onePanel{padding:20px 22px 16px;color:#243c55}
+.singleHistory :is(th,td):nth-child(4){font-weight:650;color:#096d61;background:#eef9f6}
+@media(max-width:680px){#below .singleHistory :is(th,td){font-size:12px;padding:9px 6px}}
+.oneHead,.oneSum>div:first-child,.samplePick,.calcRow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.oneHead{margin-bottom:13px;flex-wrap:wrap}.oneHead small,.oneSum span{color:#60728a;font-size:12px}
+.oneList{display:grid;gap:6px}
+.samplePick{display:grid;grid-template-columns:1fr 1.5fr 1fr minmax(66px,1fr);border:1px solid transparent;background:#f5f8fb;border-radius:7px;font-size:14px;padding:9px 11px}
+.samplePick code,.samplePick strong{font:600 14px var(--code)}
+.samplePick span{text-align:right;font-size:12px;font-weight:600}
+.usedRow{background:#fff7e4;color:#905912;border-color:#efd3a2}
+.goalRow{background:#eaf8f4;color:#106b61;border-color:#b6e0d6}
+.oneSum{margin-top:15px;border-top:1px solid #dae4ee;padding-top:15px}
+.calcRow{margin:12px 0;gap:5px}
+.calcRow>div{flex:1;font:600 clamp(15px,1.36vw,22px)/1.4 var(--code);text-align:center;min-width:0;overflow-wrap:anywhere}
+.calcRow small{display:block;font:400 12px/1.7 system-ui;color:#617389}
+.calcRow i{color:#8699af;font-size:19px;font-style:normal}
+.calcRow>div:last-child{background:#def5ed;color:#076f60;border-radius:9px;padding-block:8px}
+.oneSum p,.oneEmpty,.oneMore{font-size:13px;line-height:1.65;color:#536982}
+.oneSum p{margin:0}.oneEmpty{padding:16px 0}.oneMore{margin-top:12px}.oneMore summary{cursor:pointer;color:#0b766a;font-weight:550}
+@media(max-width:1260px){#guidance{flex-wrap:wrap}.cueLead{flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;flex-wrap:wrap}.cueLead small{max-width:none}.cueLead:has(+.cueItem){width:100%}.onePanel{padding:15px}.cueItem{flex-basis:295px}}
+@media(max-width:680px){#guidance{padding:9px;gap:6px;margin-bottom:10px}.lessonMain .mission{padding:8px 11px;margin-top:10px}.cueLead{font-size:13px;gap:3px 7px}.cueItem{padding:6px 90px 6px 8px}.cueItem [data-locate]{font-size:13px}.cueItem .cueApply{right:6px;padding:5px 7px}.cueItem .cueApply svg{display:none}.cueItem [data-locate] b{font-size:12px}.cueExplain,.cueEg{font-size:12px}.oneHead{font-size:14px}.onePanel{padding:13px 11px}.samplePick{font-size:12px;gap:5px;padding:8px;grid-template-columns:1fr 1.5fr 1fr 56px}.samplePick code,.samplePick strong{font-size:12px}.calcRow>div{font-size:14px}.calcRow{gap:2px}.calcRow i{font-size:13px}.cueRun{padding:7px 9px;font-size:13px}.cueLead small{font-size:12px}}

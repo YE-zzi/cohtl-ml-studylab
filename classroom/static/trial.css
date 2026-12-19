@@ -1,0 +1,46 @@
+.blankTotal{font-size:12px;color:#4c687d;margin-top:5px}.blankTotal b{color:#087a70}
+.blankEntry{background:#e3f4ef;color:#096e64;min-height:28px;padding:3px 10px;font-size:13px;border-radius:7px;font-weight:600}
+.blankEntry:hover{background:#d1ede6}
+#dialog:has(#blankEditor){width:min(1120px,96vw);max-height:94dvh}
+#dialog:has(#blankEditor)::backdrop{background:#0a203ada;backdrop-filter:blur(9px)}
+.testGrid{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:22px;align-items:start}
+.testGrid>div{min-width:0;overflow-wrap:anywhere}
+.testTrail{background:#eef7f5;padding:10px 12px;font-size:13px;border-radius:9px}
+.testTrail summary{color:#06746a;cursor:pointer;font-weight:600}
+.testTrail>div{max-height:175px;overflow:auto;line-height:1.85;font-variant-numeric:tabular-nums}
+.testStatus,.testHead,.testTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.testStatus{font-weight:700;color:#08766a;font-size:15px}
+.testStatus span,.testHead span{margin-left:auto;font-size:12px;font-weight:400;color:#506477}
+#blankTask{font-size:16px;line-height:1.75;font-weight:600;margin:10px 0;padding:14px 15px;border-radius:10px;background:#e8f6f3;color:#123e46}
+.testKeys,.testFields{color:#41576c;font-size:13px;line-height:1.75;margin:10px 0}
+.testFields{display:flex;gap:4px 10px;flex-wrap:wrap}.testFields b{flex-basis:100%}
+.testFields code{padding:1px 4px;color:#0d6270;background:#f1f6fa;user-select:all}
+.testScores{margin:14px 0 6px;font-size:13px;color:#273d56}.testScores div{border-top:1px solid #deebed;padding:6px 0;font-size:12px;line-height:1.65;font-variant-numeric:tabular-nums}
+.testScores small{display:block;font-size:12px;color:#51667a}.testScores b:first-child{color:#037b6d}
+.testPad{background:#132136;border-radius:13px;overflow:hidden;color:#f2fafa}
+.testHead,.testTools{padding:10px 16px;background:#1c3048;font-weight:600}
+.testHead span,.testTools small{color:#c1d2df}
+#blankEditor{box-sizing:border-box;display:block;width:100%;height:clamp(210px,34vh,370px);background:#132136;color:#f2faff;padding:14px 16px;font:15px/1.65 var(--code);border:0;resize:vertical;tab-size:4;border-radius:0;white-space:pre;overflow:auto}
+#blankEditor:focus{outline:1px solid #41b6a6;outline-offset:-1px}
+#blankEditor::placeholder{color:#a4b5ca}
+#blankNext{margin-left:auto;color:#0a6d64;background:white}
+#blankNext[hidden],#blankDownload[hidden]{display:none}
+#dialog #blankOut{border:0;padding:12px 16px;margin:0;color:#e7f4ff;background:#101c30;max-height:145px;overflow:auto;white-space:pre-wrap;font:14px/1.55 var(--code)}
+#blankOut:empty{display:none}
+#blankMsg{padding:12px 16px;color:#ffe0ab;border-top:1px solid #32445c;line-height:1.65;font-size:14px;white-space:pre-wrap}
+#blankMsg.checked{color:#9af0db}
+@media(max-width:850px){
+ .testGrid{grid-template-columns:minmax(0,1fr);gap:10px}
+ #dialog:has(#blankEditor) .dlgbody{padding:12px}
+ #dialog:has(#blankEditor) .dlghead{padding:12px 14px}
+ #dialog:has(#blankEditor) h2{font-size:15px}
+ #blankTask{font-size:14px;margin:6px 0;padding:10px}
+ #blankEditor{height:235px;font-size:14px}
+ .testTools small{display:none}
+ .testTools{padding:8px}
+ .testTools button{font-size:13px;padding:6px 9px}
+ .testKeys,.testFields{margin:6px 0}
+}
+#resultbar:has([data-act="sequence"]){height:auto;min-height:50px;flex-wrap:wrap;gap:2px}
+#resultbar:has([data-act="sequence"]) .tabs{gap:12px;flex-wrap:wrap;height:auto}
+#resultbar:has([data-act="sequence"]) .tabs button{min-height:40px;font-size:13px}

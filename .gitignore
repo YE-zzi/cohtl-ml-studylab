@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.log
+*.sqlite*
+.env*
+.streamlit/secrets.toml
+.venv/
+venv/
+我的作业/
+本机记录/
+运行日志/
+*.zip
+*.xlsx
+.pytest_cache/

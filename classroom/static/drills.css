@@ -1,0 +1,16 @@
+.multiRead{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;color:#c3d9e5;margin-top:7px}
+.multiRead strong{font:600 15px/1.6 var(--code);color:#8aefdb;white-space:pre-wrap}
+.multiRead summary{color:#b4d4ea;cursor:pointer}
+.stepCount{margin-left:auto;color:#526779;font-size:11px;white-space:nowrap;font-weight:400}.lesson.selected .stepCount{color:#09796e}.lesson .stepCount:empty{display:none}
+#drillStrip{display:flex;align-items:center;flex-wrap:wrap;gap:8px 13px;margin:14px 0 7px;font-size:13px;color:#183e49}
+#drillStrip strong{font-weight:650;overflow-wrap:anywhere}
+#drillStrip .link{margin-left:auto;font-size:13px;padding:2px 0}
+.drillTally{color:#596f83;font-size:12px}
+.drillTrack{display:flex;gap:4px;width:118px}.drillTrack i{flex:1;background:#d6e1e8;height:6px;border-radius:5px}.drillTrack i.met{background:#0a8276}.drillTrack i.active{background:#eda93e}
+.lessonMain #drillStrip+.mission{margin-top:0}.feedback.basic,.feedback.progressed{background:#ebf6fb;border-color:#d5e8f4;color:#244e68}
+.drillGrid{padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px}
+.drillGrid li{list-style:none;background:#f1f5f9;padding:7px 10px;border-radius:7px;overflow-wrap:anywhere}.drillGrid .met{background:#e1f6ee;color:#036c60}
+.drillChoices>div{display:flex;align-items:center;gap:10px;border-top:1px solid #e0e8ee;padding:11px 0}
+.drillChoices details{flex:1;min-width:0;overflow-wrap:anywhere}.drillChoices small{display:block;color:#617182}.drillChoices summary{cursor:pointer}
+.drillChoices pre{overflow:auto;margin:5px 0;background:#16243a;color:#e6f3ff;line-height:1.6;border-radius:7px;padding:12px}
+@media(max-width:680px){#drillStrip{margin-top:9px;gap:5px 9px}.drillTrack{width:68px}#drillStrip .link{font-size:12px}.drillChoices>div{align-items:flex-start;flex-direction:column}.drillChoices details{width:100%}.drillTally{display:none}}

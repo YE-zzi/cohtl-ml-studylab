@@ -35,6 +35,7 @@ def main():
     log = logs / (dt.datetime.now().strftime('%Y%m%d_%H%M%S') + '_server.log')
     url = f'http://127.0.0.1:{port}'
     env = os.environ.copy()
+    env['COHTL_LOCAL_DESKTOP'] = '1'
     env['PYTHONUTF8'] = '1'
     env['PYTHONIOENCODING'] = 'utf-8'
     command = [

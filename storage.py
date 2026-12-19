@@ -7,10 +7,11 @@ import uuid
 
 ROOT = Path(__file__).resolve().parent
 STATE_DIR = Path(os.environ.get('COHTL_WORK_DIR', str(ROOT / '我的作业')))
-IS_CLOUD = bool(
-    os.environ.get('STREAMLIT_SHARING_MODE')
-    or os.environ.get('COHTL_CLOUD_MODE')
-    or Path('/mount/src').exists()
+# 只有显式指定的本机启动器才启用个人作业目录。
+IS_CLOUD = os.environ.get("COHTL_LOCAL_DESKTOP") != "1" or bool(
+    os.environ.get("STREAMLIT_SHARING_MODE")
+    or os.environ.get("COHTL_CLOUD_MODE")
+    or Path("/mount/src").exists()
 )
 
 def stamp():
